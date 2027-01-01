@@ -356,3 +356,27 @@ test('setSize', t => {
   t.is(set.setSize(colors.blue), 1);
   t.is(set.setSize(colors.yellow), 0);
 });
+
+test('representatives returns the current roots after unions', t => {
+  const set = new DisjointSet(x => x.name);
+  t.deepEqual(set.representatives, []);
+  set.makeSet(colors.red).makeSet(colors.blue).makeSet(colors.green);
+  set.union(colors.red, colors.blue);
+  const roots = set.representatives;
+  t.is(roots.length, set.forestSets);
+  t.true(roots.includes(set.findSet(colors.blue)));
+  t.true(roots.includes(colors.green));
+  set.union(colors.green, colors.red);
+  t.deepEqual(set.representatives, [set.findSet(colors.blue)]);
+  t.is(roots.length, 2);
+  set.clear();
+  t.deepEqual(set.representatives, []);
+});
+
+test('representatives preserves falsy values and symbol keys', t => {
+  const set = new DisjointSet();
+  const id = Symbol('id');
+  set.makeSet(0).makeSet(id);
+  t.true(set.representatives.includes(0));
+  t.true(set.representatives.includes(id));
+});

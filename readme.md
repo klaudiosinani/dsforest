@@ -237,6 +237,26 @@ set.forestSets;
 //=> 2
 ```
 
+#### set.`representatives`
+
+- Return Type: `Array`
+
+Returns a new array containing one representative per disjoint set, including
+singletons. The entries are the original elements, not their IDs. Read the
+property again after a union to get the current roots.
+
+```js
+const {DisjointSet} = require('dsforest');
+
+const set = new DisjointSet();
+set.makeSet(10).makeSet(20).makeSet(30);
+set.union(10, 20);
+
+for (const root of set.representatives) {
+  console.log(root, set.setSize(root));
+}
+```
+
 #### set.`areConnected(x, y)`
 
 - Return Type: `DisjointSet`
