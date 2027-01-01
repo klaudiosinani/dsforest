@@ -6,6 +6,7 @@ declare namespace disjointSet {
   export interface Instance<T, U> {
     readonly forestElements: number;
     readonly forestSets: number;
+    readonly representatives: T[];
     areConnected(x: T, y: T): boolean;
     clear(): this;
     findSet(value: T): T | undefined;

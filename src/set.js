@@ -31,6 +31,11 @@ class DisjointSet {
     return this._sets;
   }
 
+  get representatives() {
+    // Only roots retain a size entry after union.
+    return Reflect.ownKeys(this._size).map(id => this._parent[id]);
+  }
+
   areConnected(x, y) {
     if (!this.includes(x) || !this.includes(y)) {
       return false;

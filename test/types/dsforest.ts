@@ -49,6 +49,8 @@ set
 //  blue: { name: 'blue', hex: '#0000FF' } }
 // }
 
+const roots: Color[] = set.representatives;
+
 set.forestElements;
 //=> 5
 
